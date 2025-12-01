@@ -38,7 +38,12 @@ async function download({ skipVerifySignature = false }: Options = {}) {
 
   const [pkg, signature] = await Promise.all([
     downloadTool(url),
-    downloadTool(`${url}.sig`),
+    downloadTool(
+      `${url}.sig`,
+      undefined,
+      undefined,
+      { "Accept-Encoding": "identity" }  // Avoid unexpected gzip compression
+    ),
   ]);
 
   if (skipVerifySignature) {
